@@ -1,0 +1,45 @@
+### GET ALL
+GET http://localhost:3000/movies
+
+### GET BY ID
+GET http://localhost:3000/movies/d635454d-ef72-4d38-8c60-2bbff04db12e
+
+
+### CREATE
+POST http://localhost:3000/movies
+Content-Type: application/json
+
+{ 
+  "title": "El Camionero (AGAIN)",
+  "year": 2027,
+  "director": "Deyaniro Alfaro Tiberio",
+  "duration": 198,
+  "poster": "https://elcamionero.com",
+  "genre": ["Action", "Adventure", "Comedy","Romance"],
+  "rate": 6.8
+}
+
+
+### UPDATE
+PATCH http://localhost:3000/movies
+Content-Type: application/json
+
+{
+      "id": "e5aaa315-00af-4e0a-9508-79780794831c",
+      "title": "El Ayudante",
+      "year": 2026,
+      "director": "Jefferson Hammbling",
+      "duration": 255,
+      "poster": "https://www.elayudante.com",
+      "rate": "7.7"
+    }
+
+
+
+### DELETE
+DELETE http://localhost:3000/movies
+Content-Type: application/json
+
+{
+  "id":"d41f3cf4-133d-4e38-869d-d4047a96d18e"
+}

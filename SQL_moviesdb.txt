@@ -1,0 +1,66 @@
+
+DROP DATABASE IF EXISTS moviesdb;
+CREATE DATABASE moviesdb;
+USE moviesdb;
+
+CREATE TABLE movies (
+    id CHAR(36) PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    year INT NOT NULL,
+    director VARCHAR(255) NOT NULL,
+    duration INT NOT NULL,
+    poster TEXT,
+    rate DECIMAL(3,1) UNSIGNED NOT NULL
+)ENGINE=InnoDB;
+
+
+
+CREATE TABLE genres(
+id INT AUTO_INCREMENT PRIMARY KEY, 
+name VARCHAR(255) NOT NULL UNIQUE
+);
+
+
+
+CREATE TABLE movies_genres(    
+movie_id CHAR(36),
+genre_id INT,
+PRIMARY KEY (movie_id, genre_id),
+FOREIGN KEY (movie_id) REFERENCES movies(id),
+FOREIGN KEY (genre_id) REFERENCES genres(id)    
+);
+
+
+
+
+INSERT INTO genres(name) VALUES
+('Drama'),
+('Action'),
+('Crime'),
+('Adventure'),
+('Sci-Fi'),
+('Romance');
+
+
+SET @inception = UUID();
+SET @dark_knight = UUID();
+SET @camionero1 = UUID();
+SET @camionero2 = UUID();
+
+
+INSERT INTO movies (id, title, year,director, duration, poster, rate) VALUES
+( @inception, "Inception",1944, "Christofer Nollan",188,"http://www.laruta.com",8.6),
+( @dark_knight, "The Dark Night",2008, "Christofer Nollan",280,"http://www.laruta.com",8.8),
+( @camionero1 , "El Camionero I",1999, "Christofer Nollan",211,"http://www.laruta.com",5.6),
+( @camionero2 , "El Camionero II(El Divorcío)",1944, "Christofer Nollan",120,"http://www.laruta.com",8.8);
+
+INSERT INTO movies_genres(movie_id, genre_id) VALUES
+(@inception, (SELECT id FROM genres WHERE name = "Sci-Fi")),
+(@dark_knight, (SELECT id FROM genres WHERE name = "Action")),
+(@camionero1,(SELECT id FROM genres WHERE name = "Romance")),
+(@camionero2, (SELECT id FROM genres WHERE name= "Romance"));         
+
+
+SELECT * FROM movies;
+                                                           
+                                                                                                                        
